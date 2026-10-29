@@ -2,6 +2,14 @@ import type { CollectionConfig } from 'payload';
 
 import { authenticated, publicRead } from '@/lib/payload/access';
 
+/** "Ballfang_(3).webp" wird zu "Ballfang 3". */
+const altAusDateiname = (dateiname?: string | null): string =>
+  (dateiname ?? '')
+    .replace(/\.[^./\\]+$/, '')
+    .replace(/[_()[\]-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
 export const Media: CollectionConfig = {
   slug: 'media',
   labels: { singular: 'Media item', plural: 'Media' },
@@ -45,6 +53,10 @@ export const Media: CollectionConfig = {
       name: 'alt',
       type: 'text',
       required: true,
+      hooks: {
+        // Der Mehrfach-Upload prueft nicht im Browser, ohne Rueckfall scheitert jedes Bild an diesem Pflichtfeld.
+        beforeValidate: [({ value, data }) => value?.trim() || altAusDateiname(data?.filename) || value],
+      },
       admin: {
         description: 'Required. Briefly describe what the image shows.',
       },
