@@ -20,7 +20,8 @@ export const getTestimonialsContent = cache(async (): Promise<TestimonialItem[]>
     const { docs } = await payload.find({
       collection: 'testimonials',
       sort: 'sort',
-      limit: 100,
+      // Alle Google-Bewertungen liegen im CMS, der Slider zeigt die ersten 20 nach Reihenfolge.
+      limit: 20,
     });
     if (docs.length === 0) return TESTIMONIALS_CONTENT;
 
