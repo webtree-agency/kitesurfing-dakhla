@@ -1,6 +1,5 @@
 import React from 'react';
 
-import { getGoogleReviews } from '@/lib/content/google-reviews';
 import type { TestimonialItem } from '@/lib/content/testimonials';
 
 export interface TestimonialSectionProps {
@@ -16,29 +15,18 @@ export interface TestimonialSectionProps {
   children?: React.ReactNode;
 }
 
-export async function TestimonialSection({
+export function TestimonialSection({
   eyebrow,
   heading,
   testimonials,
   children,
 }: TestimonialSectionProps) {
-  const google = await getGoogleReviews();
   return (
     <section id="testimonial" className="padding-small">
       <div className="container">
         <div className="container text-center">
           <h6 className="text-primary">{eyebrow}</h6>
           <h3 className="display-5 fw-bold" dangerouslySetInnerHTML={{ __html: heading }} />
-          {google && (
-            <p className="fw-bold">
-              <a href={google.url} target="_blank" rel="noopener noreferrer">
-                <span className="text-warning">
-                  <i className="fas fa-star"></i>
-                </span>{' '}
-                {google.rating.toFixed(1)} from {google.count} Google reviews
-              </a>
-            </p>
-          )}
         </div>
         <div className="row mb-3">
           <div className="col-md-1 offset-md-1 ">
