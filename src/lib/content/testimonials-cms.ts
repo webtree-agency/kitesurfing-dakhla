@@ -1,11 +1,12 @@
 /**
- * CMS-First-Loader für die Testimonials (`testimonials`-Collection).
+ * Bewertungen aus dem Google-Unternehmensprofil, sonst aus der `testimonials`-Collection.
  * Leere Collection oder DB-Fehler → TESTIMONIALS_CONTENT aus testimonials.ts.
  */
 import 'server-only';
 import { cache } from 'react';
 
 import { getPayloadClient } from '@/lib/payload';
+import { getGoogleReviews } from './google-reviews';
 import { TESTIMONIALS_CONTENT, type TestimonialItem } from './testimonials';
 
 type PayloadTestimonialDoc = {
@@ -15,6 +16,9 @@ type PayloadTestimonialDoc = {
 };
 
 export const getTestimonialsContent = cache(async (): Promise<TestimonialItem[]> => {
+  const google = await getGoogleReviews();
+  if (google) return google.reviews;
+
   try {
     const payload = await getPayloadClient();
     const { docs } = await payload.find({
